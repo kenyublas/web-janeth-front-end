@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Buzón Privado | Psicóloga Janeth</title>
+    
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700&family=Roboto:wght@400;700&display=swap" rel="stylesheet">
+    
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    
+    <nav class="navbar">
+        <div class="contenedor nav-contenedor">
+            <a href="index.html" class="nav-logo">Psicóloga Janeth Karina Santa Cruz Espiritu</a>
+            <ul class="nav-links">
+                <li><a href="blog.html">Blog</a></li>
+                <li><a href="faq.html">FAQ</a></li>
+                <li><a href="login.html" class="btn-nav active-link">Hablar (Portal)</a></li> 
+            </ul>
+            <button class="nav-toggle" aria-label="Abrir menú">
+                <i class="fas fa-bars"></i>
+            </button>
+        </div>
+    </nav>
+    
+    <section class="seccion seccion-buzon">
+        <div class="contenedor buzon-grid">
+            
+            <div class="buzon-info">
+                <h1>Tu Buzón de Conversación Privada</h1>
+                <p>Este es tu espacio personal y confidencial. Aquí podrás ver tus mensajes anteriores con la psicóloga Janeth y enviarle nuevas consultas o reflexiones.</p>
+                <div class="caracteristicas-buzon">
+                    <h4>Características:</h4>
+                    <ul>
+                        <li><i class="fas fa-lock"></i> Confidencialidad total (solo Janeth lee tus mensajes).</li>
+                        <li><i class="fas fa-history"></i> Historial de mensajes ordenado por fecha.</li>
+                        <li><i class="fas fa-reply"></i> Respuesta profesional garantizada en un plazo de 48 horas.</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="buzon-acceso">
+                <div class="tarjeta">
+                    <h3>Acceso a tu Cuenta</h3>
+                    <p>Accede con el código de conversación que se te proporcionó o regístrate por primera vez (próximamente).</p>
+                    <form class="form-acceso">
+                        <div class="form-grupo">
+                            <label for="codigo">Código de Conversación:</label>
+                            <input type="text" id="codigo" name="codigo" placeholder="Ej: JK-123456" required>
+                            <small>Si no tienes un código, puedes solicitarlo en tu primer mensaje.</small>
+                        </div>
+                        <button type="submit" class="btn-principal btn-desactivado">
+                            <i class="fas fa-sign-in-alt"></i> Entrar al Buzón (Desactivado)
+                        </button>
+                    </form>
+                    
+                    <div class="aviso-emergencia">
+                        <p><i class="fas fa-exclamation-triangle"></i> <strong>Aviso Importante:</strong> Este servicio es de orientación, no es una línea de emergencia. Si estás en una crisis o tienes ideas de autolesión, contacta inmediatamente a los servicios de ayuda de tu país.</p>
+                    </div>
+                </div>
+            </div>
+            
+        </div>
+    </section>
+
+    <section class="seccion seccion-recursos">
+        <div class="contenedor">
+            <h2>Mientras esperas, explora los recursos</h2>
+            <p>Si la plataforma está en mantenimiento o necesitas algo de forma inmediata, puedes leer artículos en el blog que abordan temas similares a tu preocupación.</p>
+            <a href="blog.html" class="btn-secundario">Ir al Blog de Artículos</a>
+        </div>
+    </section>
+
+    <footer class="footer">
+        <div class="contenedor">
+            <p>Psicóloga Janeth &copy; 2025 - Espacio para hablar</p>
+            <p class="footer-info">
+                Próximamente: buzón de mensajes privado y recursos para tu bienestar emocional.
+            </p>
+        </div>
+    </footer>
+
+    <script src="js/main.js"></script>
+</body>
+</html>

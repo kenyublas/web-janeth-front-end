@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Panel de Administración | Janeth</title>
+    
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700&family=Roboto:wght@400;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body class="portal-body">
+    
+    <header class="portal-header">
+        <div class="portal-header-content">
+            <span class="portal-logo">Panel Psicóloga Janeth</span>
+            <div class="portal-acciones">
+                <a href="login.html" class="btn-secundario btn-pequeno">
+                    <i class="fas fa-sign-out-alt"></i> Cerrar Sesión
+                </a>
+            </div>
+        </div>
+    </header>
+
+    <div class="portal-layout">
+        
+        <aside class="portal-sidebar">
+            <div class="sidebar-seccion">
+                <h3><i class="fas fa-users"></i> Clientes y Conversaciones</h3>
+                
+                <div class="filtro-panel">
+                    <label for="filtro">Filtrar:</label>
+                    <select id="filtro">
+                        <option value="nuevos">Nuevos mensajes (2)</option>
+                        <option value="seguimiento">En Seguimiento (5)</option>
+                        <option value="cerrados">Cerrados (12)</option>
+                        <option value="todos">Mostrar todos</option>
+                    </select>
+                </div>
+                
+                <ul class="lista-clientes">
+                    <li class="cliente-item nuevo">
+                        <span class="nombre-cliente">Ana M. (Código: 1001)</span>
+                        <small>Ansiedad laboral</small>
+                        <i class="fas fa-circle nuevo-indicador"></i>
+                    </li>
+                    <li class="cliente-item seguimiento activa">
+                        <span class="nombre-cliente">Carlos R. (Código: 1002)</span>
+                        <small>Duelo y pérdida</small>
+                    </li>
+                    <li class="cliente-item nuevo">
+                        <span class="nombre-cliente">Luisa G. (Código: 1003)</span>
+                        <small>Primer contacto</small>
+                        <i class="fas fa-circle nuevo-indicador"></i>
+                    </li>
+                    <li class="cliente-item seguimiento">
+                        <span class="nombre-cliente">Javier P. (Código: 1004)</span>
+                        <small>Problemas de pareja</small>
+                    </li>
+                </ul>
+            </div>
+            
+        </aside>
+
+        <main class="portal-main">
+            <div class="chat-header">
+                <h2>Conversación con Carlos R. (Duelo y pérdida)</h2>
+                <div class="herramientas-cliente">
+                    <button class="btn-secundario btn-pequeno"><i class="fas fa-tag"></i> Marcar como Cerrada</button>
+                    <button class="btn-principal btn-pequeno"><i class="fas fa-file-export"></i> Adjuntar Recurso</button>
+                </div>
+            </div>
+
+            <div class="chat-area">
+                <div class="mensaje cliente">
+                    <p>Hola Janeth, he estado sintiendo mucha tristeza después de la ruptura. A veces me cuesta ver el futuro...</p>
+                    <small>Carlos | Enviado el 10 Dic, 14:30</small>
+                </div>
+                
+                <div class="mensaje psicologa">
+                    <p>Estimado Carlos, lamento mucho que estés pasando por este proceso. Es un momento difícil. Recuerda que el duelo es un proceso natural. ¿Podríamos empezar por identificar qué actividad te trae un mínimo de calma?</p>
+                    <small>Yo | Respuesta el 10 Dic, 18:45</small>
+                </div>
+
+                <div class="recurso-adjunto">
+                    <i class="fas fa-paperclip"></i>
+                    <p>Adjuntaste el recurso: **"Guía Rápida para el Manejo del Duelo"**</p>
+                    <small>10 Dic, 18:46</small>
+                </div>
+
+                <div class="mensaje cliente">
+                    <p>Creo que caminar en las tardes me ayuda un poco, pero luego la tristeza regresa fuerte.</p>
+                    <small>Carlos | Enviado hace 10 minutos</small>
+                </div>
+                
+            </div>
+
+            <div class="chat-input">
+                <form>
+                    <textarea placeholder="Escribe tu respuesta profesional a Carlos..." rows="4"></textarea>
+                    <button type="submit" class="btn-principal">
+                        <i class="fas fa-reply"></i> Enviar Respuesta
+                    </button>
+                </form>
+            </div>
+        </main>
+    </div>
+</body>
+</html>

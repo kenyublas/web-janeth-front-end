@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Portal Privado - Conversación | Psicóloga Janeth</title>
+    
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700&family=Roboto:wght@400;700&display=swap" rel="stylesheet">
+    
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    
+    <nav class="navbar navbar-portal">
+        <div class="contenedor nav-contenedor">
+            <a href="index.html" class="nav-logo">Psicóloga Janeth | Portal</a>
+            <div class="portal-header-info">
+                <span><i class="fas fa-user-lock"></i> Conversación: **JK-123456**</span>
+                <button id="logoutBtn" class="btn-nav btn-logout">
+                    <i class="fas fa-sign-out-alt"></i> Cerrar Sesión
+                </button>
+            </div>
+            <button class="nav-toggle" aria-label="Abrir menú" style="display: none;">
+                <i class="fas fa-bars"></i>
+            </button>
+        </div>
+    </nav>
+    
+    <section class="seccion seccion-portal">
+        <div class="contenedor portal-grid">
+            
+            <div class="historial-mensajes">
+                <h2>Historial de Conversación</h2>
+                <p class="nota-historial">Aquí se guardan todos tus mensajes y las respuestas de Janeth. Desplázate hacia abajo para ver el mensaje más reciente.</p>
+                
+                <div id="mensajesContainer" class="contenedor-mensajes">
+                    
+                    <div class="mensaje mensaje-psicologa">
+                        <span class="mensaje-remitente">Janeth</span>
+                        <p class="mensaje-texto">Hola, ¡bienvenido/a a tu espacio seguro! Entiendo que estás pasando por un momento de mucha ansiedad, lo que es completamente normal. Recuerda que no estás solo/a. Tómate tu tiempo para escribirme todo lo que sientes. Yo te leeré con atención y te responderé en menos de 48 horas. Un abrazo.</p>
+                        <span class="mensaje-fecha">12 de Febrero, 10:15 AM</span>
+                    </div>
+
+                    <div class="mensaje mensaje-usuario">
+                        <span class="mensaje-remitente">Tú</span>
+                        <p class="mensaje-texto">Gracias por el mensaje. Hoy me siento peor. La preocupación por el trabajo no me deja dormir. Me despierto en medio de la noche pensando en todo lo que tengo que hacer y me da un ataque de pánico. No sé cómo calmarme.</p>
+                        <span class="mensaje-fecha">13 de Febrero, 3:40 PM</span>
+                    </div>
+                    
+                    <div class="mensaje mensaje-psicologa">
+                        <span class="mensaje-remitente">Janeth</span>
+                        <p class="mensaje-texto">Hola. Gracias por compartirme cómo te sientes. Es muy valiente de tu parte. Ese ciclo de despertar con pánico es agotador. Vamos a trabajar en dos cosas: primero, un ejercicio de **Respiración 4-7-8** (te adjunto una guía) para usar apenas despiertes. Segundo, quiero que hablemos sobre el **"pensamiento catastrófico"** que ocurre al despertar. ¿Qué es lo peor que crees que va a pasar con el trabajo?</p>
+                        <div class="adjunto">
+                            <i class="fas fa-paperclip"></i> Adjunto: <a href="#">Guía de Respiración 4-7-8.pdf</a>
+                        </div>
+                        <span class="mensaje-fecha">14 de Febrero, 9:20 AM</span>
+                    </div>
+
+                    <div class="mensaje mensaje-usuario mensaje-vacio">
+                        <span class="mensaje-remitente">Tú</span>
+                        <p class="mensaje-texto">***Tu próximo mensaje aparecerá aquí.***</p>
+                        <span class="mensaje-fecha">Ahora</span>
+                    </div>
+                </div>
+
+                <div class="portal-advertencia">
+                    <i class="fas fa-shield-alt"></i>
+                    <p>
+                        **Confidencialidad:** Tu historial de mensajes está cifrado y es totalmente privado. Solo tú y la Psicóloga Janeth pueden acceder a él.
+                    </p>
+                </div>
+            </div>
+            
+            <div class="nuevo-mensaje">
+                <h2>Escribe tu Nuevo Mensaje</h2>
+                <form id="mensajeForm" class="form-mensaje">
+                    <div class="form-grupo">
+                        <label for="asunto">Asunto (Opcional):</label>
+                        <input type="text" id="asunto" name="asunto" placeholder="Ej: Crisis de pánico nocturno">
+                    </div>
+                    <div class="form-grupo">
+                        <label for="contenido">Tu mensaje:</label>
+                        <textarea id="contenido" name="contenido" rows="12" placeholder="Cuéntame qué ha pasado, cómo te sientes, o si ya pudiste aplicar el ejercicio que te envié..."></textarea>
+                    </div>
+                    <div class="form-grupo form-acciones">
+                        <button type="submit" class="btn-principal" id="enviarMensajeBtn">
+                            <i class="fas fa-paper-plane"></i> Enviar Mensaje a Janeth
+                        </button>
+                        <p class="nota-respuesta">Janeth te responderá en un plazo máximo de 48 horas hábiles.</p>
+                    </div>
+                </form>
+                
+                <div class="alerta-emergencia">
+                    <i class="fas fa-exclamation-triangle"></i>
+                    <p>
+                        **NO ES UNA EMERGENCIA:** Si tienes ideas de autolesión o estás en crisis inmediata, por favor llama al número de emergencia de tu localidad o línea de ayuda especializada.
+                    </p>
+                </div>
+            </div>
+            
+        </div>
+    </section>
+
+    <footer class="footer">
+        <div class="contenedor">
+            <p>Psicóloga Janeth &copy; 2025 - Buzón Privado</p>
+        </div>
+    </footer>
+
+    <script src="js/main.js"></script>
+</body>
+</html>

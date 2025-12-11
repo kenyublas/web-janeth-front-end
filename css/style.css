@@ -1,0 +1,1865 @@
+/* ==================================== */
+/* 1. Variables y Reset */
+/* ==================================== */
+
+:root {
+    /* Colores */
+    --color-principal: #5A7E97; /* Azul/Gris profesional */
+    --color-secundario: #D4B2A7; /* Beige/Rosa suave (Para destacar la imagen y el fondo) */
+    --color-texto-oscuro: #333333;
+    --color-texto-claro: #f4f4f4;
+    --color-acento-fresco: #8BA890;
+    --color-fondo: #f0d4d4;
+    --color-fondo-seccion: #f9f9f9;
+    --color-borde-tarjeta: #cccccc;
+
+    /* Tipografía (Actualizadas con las sugerencias de Google Fonts) */
+    --fuente-principal: 'Roboto', sans-serif;
+    --fuente-titulo: 'Playfair Display', serif; /* Más elegante para títulos */
+
+    /* Espaciado */
+    --espaciado-seccion: 80px;
+    --sombra-suave: 0 4px 12px rgba(0, 0, 0, 0.08);
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: var(--fuente-principal);
+    line-height: 1.6;
+    color: var(--color-texto-oscuro);
+    background-color: var(--color-fondo);
+}
+
+/* ==================================== */
+/* 2. Utilidades y Contenedor */
+/* ==================================== */
+
+.contenedor {
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 0 20px;
+}
+
+h1, h2, h3 {
+    font-family: var(--fuente-titulo);
+    margin-bottom: 20px;
+    line-height: 1.2;
+}
+
+h2 {
+    font-size: 2.2em;
+    color: var(--color-principal);
+    text-align: center;
+    margin-bottom: 40px;
+}
+
+.seccion {
+    padding: var(--espaciado-seccion) 0;
+    text-align: center;
+}
+
+/* ==================================== */
+/* 3. Botones */
+/* ==================================== */
+
+.btn-principal, .btn-secundario {
+    display: inline-block;
+    padding: 12px 30px;
+    margin: 10px 10px 10px 0;
+    text-decoration: none;
+    font-weight: bold;
+    border-radius: 5px;
+    transition: background-color 0.3s, transform 0.2s;
+    text-align: center;
+}
+
+.btn-principal {
+    background-color: var(--color-principal);
+    color: var(--color-texto-claro);
+    border: 2px solid var(--color-principal);
+}
+
+.btn-principal:hover {
+    background-color: #4b6a80;
+    transform: translateY(-2px);
+}
+
+.btn-secundario {
+    background-color: transparent;
+    color: var(--color-principal);
+    border: 2px solid var(--color-principal);
+}
+
+.btn-secundario:hover {
+    background-color: var(--color-principal);
+    color: var(--color-texto-claro);
+    transform: translateY(-2px);
+}
+
+.btn-desactivado {
+    background-color: var(--color-borde-tarjeta);
+    border: 2px solid var(--color-borde-tarjeta);
+    cursor: not-allowed;
+    color: var(--color-texto-oscuro);
+    opacity: 0.7;
+}
+
+.btn-desactivado:hover {
+    background-color: var(--color-borde-tarjeta);
+    transform: none;
+}
+
+
+/* ==================================== */
+/* 4. Hero/Header */
+/* ==================================== */
+
+.hero {
+    min-height: 70vh;
+    display: flex;
+    align-items: center;
+    background-color: var(--color-fondo-seccion);
+    position: relative; /* CRUCIAL para que el placeholder se posicione */
+    padding: 100px 0;
+}
+
+.hero-contenido {
+    max-width: 500px; 
+    text-align: left;
+    margin-left: 5%; /* Ajuste a la izquierda para dejar espacio */
+    z-index: 10;
+    position: relative; /* Asegura que el contenido de texto esté por encima de la foto */
+    background-color: rgba(255, 255, 255, 0.8); /* Fondo ligeramente blanco para que el texto resalte sobre cualquier imagen */
+    padding: 20px; 
+    border-radius: 8px;
+}
+
+.hero-etiqueta {
+    font-weight: bold;
+    color: var(--color-secundario);
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    margin-bottom: 10px;
+}
+
+.hero h1 {
+    font-size: 3.5em;
+    color: var(--color-principal);
+    margin-bottom: 20px;
+}
+
+.hero-texto {
+    font-size: 1.1em;
+    margin-bottom: 30px;
+}
+
+.hero-placeholder {
+    position: absolute;
+    top: 0;
+    right: 0;
+    width: 50%; /* Ocupa la mitad derecha */
+    height: 100%;
+    background-color: var(--color-secundario);
+    /* RUTA CORREGIDA: Sale de la carpeta CSS (..) y entra a IMG */
+    background-image: url('../img/placeholder-janeth.jpg'); 
+    background-size: cover;
+    background-position: center;
+    /* Mismo efecto de recorte que en la referencia */
+    clip-path: polygon(25% 0%, 100% 0%, 100% 100%, 0% 100%); 
+}
+
+/* ==================================== */
+/* 5. Secciones de Contenido */
+/* ==================================== */
+
+.seccion-sobre {
+    background-color: var(--color-fondo);
+}
+
+.seccion-sobre .contenedor {
+    text-align: left;
+    max-width: 800px;
+}
+
+.seccion-sobre p {
+    font-size: 1.1em;
+    margin-bottom: 20px;
+}
+
+/* Sección de Ayuda (Tarjetas) */
+.seccion-ayuda {
+    background-color: var(--color-fondo-seccion);
+    padding-top: 50px;
+}
+
+.tarjetas-ayuda {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 30px;
+    margin-top: 40px;
+    text-align: left;
+}
+
+.tarjeta {
+    background-color: var(--color-fondo);
+    padding: 30px;
+    border-radius: 8px;
+    box-shadow: var(--sombra-suave);
+    transition: transform 0.3s, box-shadow 0.3s;
+    height: 100%;
+}
+
+.tarjeta:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.15);
+}
+
+.tarjeta h3 {
+    color: var(--color-principal);
+    font-family: var(--fuente-principal); /* Usar la fuente principal, no la de título */
+    font-size: 1.4em;
+    margin-bottom: 10px;
+}
+
+/* Sección Habla Conmigo / Aviso */
+.seccion-habla, .seccion-aviso {
+    background-color: var(--color-fondo);
+    text-align: center;
+}
+
+.seccion-habla h2, .seccion-aviso h2 {
+    color: var(--color-texto-oscuro);
+}
+
+.seccion-habla p, .seccion-aviso p {
+    font-size: 1.1em;
+    margin: 15px auto;
+    max-width: 700px;
+}
+
+.seccion-habla .nota {
+    font-size: 0.9em;
+    color: #666;
+    margin-top: 15px;
+    font-style: italic;
+}
+
+/* Lista de Aviso */
+.lista-aviso {
+    list-style-type: none;
+    padding: 0;
+    margin-top: 30px;
+    text-align: left;
+    max-width: 800px;
+    margin: 30px auto 0 auto;
+}
+
+.lista-aviso li {
+    background-color: #fff;
+    padding: 20px;
+    margin-bottom: 15px;
+    border-left: 5px solid var(--color-secundario);
+    border-radius: 4px;
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.05);
+    font-size: 1em;
+}
+
+
+/* ==================================== */
+/* 6. Footer */
+/* ==================================== */
+
+.footer {
+    background-color: var(--color-principal);
+    color: var(--color-texto-claro);
+    padding: 30px 0;
+    text-align: center;
+    font-size: 0.9em;
+}
+
+.footer-info {
+    opacity: 0.8;
+    margin-top: 10px;
+}
+
+
+/* ==================================== */
+/* 7. Responsividad (Mobile First) */
+/* ==================================== */
+
+/* Ajustes para tabletas y dispositivos medianos */
+@media (max-width: 900px) {
+    .hero {
+        min-height: 85vh;
+        padding: 60px 0;
+        text-align: center;
+    }
+
+    .hero-contenido {
+        max-width: 90%;
+        margin: 0 auto;
+        text-align: center;
+    }
+    
+    .hero h1 {
+        font-size: 2.5em;
+    }
+
+    .hero-placeholder {
+        display: none; /* Ocultar el placeholder en móviles */
+    }
+
+    h2 {
+        font-size: 1.8em;
+    }
+
+    .tarjeta {
+        padding: 20px;
+    }
+}
+
+/* Ajustes para móviles */
+@media (max-width: 600px) {
+    .hero-botones {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+    }
+    
+    .btn-principal, .btn-secundario {
+        width: 100%;
+        margin: 5px 0;
+    }
+
+    .seccion {
+        padding: 60px 0;
+    }
+}
+/* Añadir al final de tu style.css o en la sección 5 */
+.introduccion-bio {
+    font-weight: 500;
+    margin-bottom: 40px !important;
+    text-align: center;
+    max-width: 800px;
+    margin: 0 auto 40px auto;
+}
+
+.bio-trayectoria {
+    text-align: left;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 40px;
+    margin-top: 30px;
+}
+
+.bio-trayectoria h3 {
+    grid-column: 1 / -1; /* Título abarca ambas columnas */
+    text-align: center;
+    color: var(--color-acento-fresco);
+    font-size: 1.6em;
+    border-bottom: 2px solid var(--color-borde-tarjeta);
+    padding-bottom: 10px;
+    margin-bottom: 25px;
+}
+
+.bio-trayectoria h4 {
+    color: var(--color-principal);
+    font-size: 1.3em;
+    margin-bottom: 15px;
+}
+
+.experiencia-laboral p {
+    margin-bottom: 15px;
+    font-size: 1em;
+}
+
+.datos-personales ul {
+    list-style: none;
+    padding: 0;
+}
+.datos-personales li {
+    margin-bottom: 10px;
+    padding-left: 0;
+}
+
+/* Responsividad para la biografía */
+@media (max-width: 768px) {
+    .bio-trayectoria {
+        grid-template-columns: 1fr; /* Una columna en dispositivos pequeños */
+    }
+    .bio-trayectoria h3 {
+        grid-column: 1; 
+    }
+}
+/* ==================================== */
+/* 3.5. Navbar */
+/* ==================================== */
+
+.navbar {
+    background-color: var(--color-fondo);
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+    padding: 15px 0;
+    position: fixed; /* Hace que se quede arriba */
+    top: 0;
+    width: 100%;
+    z-index: 100; /* Asegura que esté por encima de todo */
+}
+
+.nav-contenedor {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.nav-logo {
+    font-family: var(--fuente-titulo);
+    font-size: 1.5em;
+    font-weight: bold;
+    color: var(--color-principal);
+    text-decoration: none;
+}
+
+.nav-links {
+    list-style: none;
+    display: flex;
+    margin: 0;
+    padding: 0;
+}
+
+.nav-links li {
+    margin-left: 30px;
+}
+
+.nav-links a {
+    text-decoration: none;
+    color: var(--color-texto-oscuro);
+    font-weight: 500;
+    transition: color 0.2s;
+    padding: 5px 0;
+}
+
+.nav-links a:hover {
+    color: var(--color-secundario);
+}
+
+.btn-nav {
+    background-color: var(--color-principal);
+    color: var(--color-texto-claro) !important;
+    padding: 8px 18px;
+    border-radius: 5px;
+    transition: background-color 0.3s;
+}
+
+.btn-nav:hover {
+    background-color: #4b6a80;
+    color: var(--color-texto-claro) !important;
+}
+
+.nav-toggle {
+    display: none; /* Ocultar en escritorio */
+    background: none;
+    border: none;
+    font-size: 1.5em;
+    color: var(--color-principal);
+    cursor: pointer;
+}
+
+/* Compensación para el contenido del HERO por la barra fija */
+.hero {
+    /* El valor debe ser mayor a la altura del navbar (50px + padding) */
+    padding-top: 120px; 
+}
+
+
+/* --- Responsividad del Navbar (Menú hamburguesa) --- */
+@media (max-width: 900px) {
+    .nav-links {
+        display: none; /* Ocultar enlaces en móvil por defecto */
+        flex-direction: column;
+        position: absolute;
+        top: 60px; /* Debajo de la navbar */
+        left: 0;
+        width: 100%;
+        background-color: var(--color-fondo);
+        box-shadow: 0 10px 10px rgba(0, 0, 0, 0.1);
+    }
+
+    .nav-links.active {
+        display: flex; /* Mostrar enlaces cuando el menú está activo (se requiere JS) */
+    }
+
+    .nav-links li {
+        margin: 0;
+        border-bottom: 1px solid var(--color-fondo-seccion);
+        text-align: center;
+    }
+
+    .nav-links a {
+        display: block;
+        padding: 15px 20px;
+    }
+
+    .nav-toggle {
+        display: block; /* Mostrar botón de toggle en móvil */
+    }
+}
+/* ==================================== */
+/* 8. Estilos para la página FAQ */
+/* ==================================== */
+
+.seccion-faq {
+    padding-top: 120px; /* Compensación para la barra de navegación fija */
+    text-align: center;
+}
+
+.seccion-faq h1 {
+    color: var(--color-principal);
+    font-size: 2.8em;
+    margin-bottom: 10px;
+}
+
+.introduccion-faq {
+    max-width: 800px;
+    margin: 0 auto 50px auto;
+    font-size: 1.1em;
+    color: #666;
+}
+
+.faq-categoria {
+    text-align: left;
+    max-width: 900px;
+    margin: 40px auto;
+    padding: 20px;
+    border-top: 1px solid var(--color-borde-tarjeta);
+}
+
+.faq-categoria h2 {
+    text-align: left;
+    font-family: var(--fuente-principal);
+    color: var(--color-acento-fresco);
+    font-size: 1.6em;
+    margin-bottom: 25px;
+    border-left: 5px solid var(--color-acento-fresco);
+    padding-left: 15px;
+}
+
+/* Estilos del Acordeón */
+.acordeon {
+    margin-top: 20px;
+}
+
+.pregunta {
+    border: 1px solid var(--color-fondo-seccion);
+    border-radius: 6px;
+    margin-bottom: 10px;
+    background-color: var(--color-fondo);
+    cursor: pointer;
+    overflow: hidden;
+    transition: all 0.3s ease;
+}
+
+.pregunta h3 {
+    font-family: var(--fuente-principal);
+    font-size: 1.15em;
+    font-weight: 600;
+    color: var(--color-texto-oscuro);
+    margin: 0;
+    padding: 15px 20px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+/* Icono de flecha */
+.pregunta h3 i {
+    transition: transform 0.3s;
+    color: var(--color-principal);
+    font-size: 0.8em;
+}
+
+.respuesta {
+    max-height: 0; /* Ocultar la respuesta por defecto */
+    padding: 0 20px;
+    transition: max-height 0.3s ease-out, padding 0.3s ease-out;
+    background-color: var(--color-fondo-seccion);
+}
+
+.respuesta p {
+    padding-bottom: 15px;
+    padding-top: 10px;
+    margin: 0;
+    font-size: 1em;
+    line-height: 1.5;
+    color: #555;
+}
+
+/* Estado Activo (Cuando se hace clic) */
+.pregunta.active {
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.08);
+}
+
+.pregunta.active .respuesta {
+    max-height: 500px; /* Suficientemente grande para cualquier texto */
+    padding: 0 20px 15px 20px;
+}
+
+.pregunta.active h3 i {
+    transform: rotate(180deg);
+}
+/* ==================================== */
+/* 9. Estilos para la página Blog */
+/* ==================================== */
+
+.seccion-blog {
+    padding-top: 120px; /* Compensación para la barra de navegación fija */
+    background-color: var(--color-fondo-seccion);
+    text-align: center;
+}
+
+.seccion-blog h1 {
+    color: var(--color-principal);
+    font-size: 2.8em;
+    margin-bottom: 10px;
+}
+
+.introduccion-blog {
+    max-width: 800px;
+    margin: 0 auto 50px auto;
+    font-size: 1.1em;
+    color: #666;
+}
+
+.lista-articulos {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 40px;
+    margin-top: 50px;
+}
+
+.tarjeta-articulo {
+    background-color: var(--color-fondo);
+    border-radius: 8px;
+    box-shadow: var(--sombra-suave);
+    overflow: hidden;
+    transition: transform 0.3s, box-shadow 0.3s;
+    text-align: left;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+}
+
+.tarjeta-articulo:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.15);
+}
+
+.articulo-imagen {
+    width: 100%;
+    height: 200px;
+    object-fit: cover; /* Asegura que la imagen cubra el espacio sin distorsionarse */
+}
+
+.articulo-contenido {
+    padding: 20px 25px;
+    flex-grow: 1; /* Para que el contenido crezca y las tarjetas tengan la misma altura */
+    display: flex;
+    flex-direction: column;
+}
+
+.articulo-etiqueta {
+    font-size: 0.85em;
+    font-weight: bold;
+    text-transform: uppercase;
+    margin-bottom: 10px;
+    display: block;
+}
+
+.tarjeta-articulo h3 {
+    font-family: var(--fuente-titulo);
+    color: var(--color-texto-oscuro);
+    font-size: 1.4em;
+    line-height: 1.3;
+    margin-bottom: 15px;
+}
+
+.tarjeta-articulo p {
+    font-size: 0.95em;
+    color: #555;
+    margin-bottom: 20px;
+    flex-grow: 1; /* Empuja el botón al final */
+}
+
+.btn-pequeno {
+    padding: 8px 15px;
+    font-size: 0.9em;
+}
+
+.blog-cta {
+    background-color: var(--color-fondo);
+    padding: 40px;
+    border-radius: 8px;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.05);
+    max-width: 700px;
+    margin: 60px auto 0 auto;
+    text-align: center;
+}
+
+.blog-cta h3 {
+    font-family: var(--fuente-titulo);
+    color: var(--color-principal);
+    font-size: 1.8em;
+    margin-bottom: 10px;
+}
+/* ==================================== */
+/* 10. Estilos para la página Buzón */
+/* ==================================== */
+
+.seccion-buzon {
+    padding-top: 120px; 
+    background-color: var(--color-fondo-seccion);
+    text-align: left;
+}
+
+.buzon-grid {
+    display: grid;
+    grid-template-columns: 2fr 1.5fr; /* Info a la izquierda, acceso a la derecha */
+    gap: 40px;
+    align-items: flex-start;
+}
+
+.buzon-info h1 {
+    font-family: var(--fuente-titulo);
+    color: var(--color-principal);
+    font-size: 2.5em;
+    margin-bottom: 20px;
+    line-height: 1.2;
+}
+
+.buzon-info p {
+    font-size: 1.1em;
+    margin-bottom: 30px;
+}
+
+.caracteristicas-buzon {
+    padding: 20px;
+    background-color: var(--color-fondo);
+    border-left: 5px solid var(--color-acento-fresco);
+    border-radius: 4px;
+    box-shadow: var(--sombra-suave);
+}
+
+.caracteristicas-buzon h4 {
+    font-family: var(--fuente-principal);
+    color: var(--color-principal);
+    font-size: 1.2em;
+    margin-bottom: 15px;
+}
+
+.caracteristicas-buzon ul {
+    list-style: none;
+    padding: 0;
+}
+
+.caracteristicas-buzon li {
+    font-size: 1em;
+    margin-bottom: 10px;
+}
+
+.caracteristicas-buzon li i {
+    color: var(--color-acento-fresco);
+    margin-right: 10px;
+}
+
+/* Estilos del Formulario de Acceso */
+.buzon-acceso .tarjeta {
+    padding: 30px;
+    height: auto;
+}
+
+.buzon-acceso h3 {
+    text-align: center;
+    color: var(--color-principal);
+    margin-top: 0;
+}
+
+.form-grupo {
+    margin-bottom: 20px;
+}
+
+.form-grupo label {
+    display: block;
+    font-weight: bold;
+    margin-bottom: 8px;
+    color: var(--color-texto-oscuro);
+}
+
+.form-grupo input[type="text"] {
+    width: 100%;
+    padding: 10px;
+    border: 1px solid var(--color-borde-tarjeta);
+    border-radius: 4px;
+    font-size: 1em;
+    transition: border-color 0.3s;
+}
+
+.form-grupo input[type="text"]:focus {
+    border-color: var(--color-secundario);
+    outline: none;
+}
+
+.form-grupo small {
+    display: block;
+    margin-top: 5px;
+    font-size: 0.85em;
+    color: #999;
+}
+
+.aviso-emergencia {
+    margin-top: 25px;
+    padding: 15px;
+    background-color: #fcebeb; /* Fondo rojo muy suave */
+    border: 1px solid #e76f51;
+    border-radius: 4px;
+    font-size: 0.9em;
+    color: #d6330c;
+}
+
+.aviso-emergencia i {
+    margin-right: 8px;
+}
+
+/* Sección de Recursos Rápidos (CTA) */
+.seccion-recursos {
+    background-color: var(--color-fondo);
+}
+.seccion-recursos h2 {
+    color: var(--color-texto-oscuro);
+}
+
+/* Responsividad para el Buzón */
+@media (max-width: 900px) {
+    .buzon-grid {
+        grid-template-columns: 1fr; /* Pila vertical en móvil */
+    }
+    .buzon-info {
+        text-align: center;
+    }
+    .caracteristicas-buzon {
+        text-align: left;
+    }
+    .buzon-acceso .tarjeta {
+        margin-top: 0;
+    }
+}
+/* ==================================== */
+/* 11. Estilos para la página Login */
+/* ==================================== */
+
+.seccion-login {
+    padding-top: 120px;
+    background-color: var(--color-fondo-seccion);
+    min-height: 80vh;
+    display: flex;
+    align-items: center;
+}
+
+.login-container {
+    max-width: 450px;
+    margin: 0 auto;
+}
+
+.login-container h2 {
+    text-align: center;
+    color: var(--color-principal);
+}
+
+.form-tarjeta {
+    padding: 35px;
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+}
+
+.form-tarjeta .form-grupo {
+    margin-bottom: 25px;
+}
+
+.form-tarjeta input[type="email"],
+.form-tarjeta input[type="password"] {
+    width: 100%;
+    padding: 12px;
+    border: 1px solid var(--color-borde-tarjeta);
+    border-radius: 4px;
+    font-size: 1em;
+}
+
+.form-tarjeta .btn-principal {
+    width: 100%;
+    margin-top: 15px;
+    padding: 12px;
+    font-size: 1.1em;
+}
+
+.toggle-switch {
+    text-align: center;
+    margin-top: 20px;
+    font-size: 0.95em;
+}
+
+.toggle-switch a {
+    color: var(--color-secundario);
+    font-weight: bold;
+    text-decoration: none;
+}
+/* ==================================== */
+/* 12. Estilos para el Portal de Clientes */
+/* ==================================== */
+
+.portal-body {
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+    background-color: #f7f9fc; /* Fondo claro tipo app */
+    margin: 0;
+    padding: 0;
+}
+
+/* Header del Portal (Reemplaza el Navbar en esta vista) */
+.portal-header {
+    background-color: var(--color-principal);
+    color: var(--color-texto-claro);
+    padding: 15px 30px;
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+}
+
+.portal-header-content {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    max-width: 1300px;
+    margin: 0 auto;
+}
+
+.portal-logo {
+    font-family: var(--fuente-titulo);
+    font-size: 1.4em;
+    font-weight: 700;
+}
+
+/* Layout del Portal (Sidebar + Main) */
+.portal-layout {
+    display: flex;
+    flex-grow: 1;
+    max-width: 1300px;
+    width: 100%;
+    margin: 0 auto;
+    padding: 20px;
+    gap: 20px;
+}
+
+/* Sidebar (Panel Izquierdo) */
+.portal-sidebar {
+    width: 300px;
+    background-color: var(--color-fondo);
+    padding: 20px;
+    border-radius: 8px;
+    box-shadow: var(--sombra-suave);
+}
+
+.sidebar-seccion {
+    margin-bottom: 30px;
+}
+
+.portal-sidebar h3 {
+    font-size: 1.3em;
+    color: var(--color-principal);
+    margin-bottom: 15px;
+    border-bottom: 1px solid var(--color-fondo-seccion);
+    padding-bottom: 10px;
+}
+
+.lista-conversaciones {
+    list-style: none;
+    padding: 0;
+}
+
+.lista-conversaciones li {
+    padding: 12px;
+    border-radius: 4px;
+    cursor: pointer;
+    font-weight: 500;
+    margin-bottom: 5px;
+    transition: background-color 0.2s;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.lista-conversaciones li small {
+    color: #999;
+    font-weight: normal;
+    font-size: 0.8em;
+}
+
+.lista-conversaciones li:hover {
+    background-color: var(--color-fondo-seccion);
+}
+
+.lista-conversaciones li.activa {
+    background-color: var(--color-acento-fresco);
+    color: var(--color-texto-claro);
+}
+
+.lista-conversaciones li.activa small {
+    color: var(--color-texto-claro);
+}
+
+.recursos-rapidos ul {
+    list-style: none;
+    padding: 0;
+}
+
+.recursos-rapidos li {
+    padding: 8px 0;
+    color: var(--color-texto-oscuro);
+    font-size: 0.95em;
+    border-bottom: 1px dashed var(--color-borde-tarjeta);
+}
+
+/* Main Content (Área de Chat) */
+.portal-main {
+    flex-grow: 1;
+    background-color: var(--color-fondo);
+    border-radius: 8px;
+    box-shadow: var(--sombra-suave);
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+}
+
+.chat-header {
+    padding: 20px;
+    border-bottom: 1px solid var(--color-fondo-seccion);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background-color: #fcfcfc;
+}
+
+.chat-header h2 {
+    font-family: var(--fuente-principal);
+    font-size: 1.3em;
+    color: var(--color-texto-oscuro);
+    margin: 0;
+}
+
+.estado-respuesta {
+    color: var(--color-secundario);
+    font-size: 0.9em;
+    font-weight: 500;
+}
+
+.chat-area {
+    flex-grow: 1;
+    padding: 20px;
+    overflow-y: auto; /* Permite desplazamiento en el chat */
+    display: flex;
+    flex-direction: column;
+}
+
+/* Estilos de los mensajes */
+.mensaje {
+    max-width: 80%;
+    margin-bottom: 15px;
+    padding: 10px 15px;
+    border-radius: 18px;
+    line-height: 1.4;
+    position: relative;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.05);
+}
+
+.mensaje p {
+    margin: 0;
+}
+
+.mensaje small {
+    display: block;
+    font-size: 0.75em;
+    margin-top: 5px;
+    text-align: right;
+}
+
+/* Mensaje del Cliente */
+.mensaje.cliente {
+    background-color: var(--color-acento-fresco);
+    color: var(--color-texto-claro);
+    align-self: flex-end;
+    margin-left: 20%;
+    border-bottom-right-radius: 4px;
+}
+
+.mensaje.cliente small {
+    color: rgba(255, 255, 255, 0.8);
+}
+
+/* Mensaje de la Psicóloga */
+.mensaje.psicologa {
+    background-color: var(--color-fondo-seccion);
+    color: var(--color-texto-oscuro);
+    align-self: flex-start;
+    margin-right: 20%;
+    border-bottom-left-radius: 4px;
+}
+
+.mensaje.psicologa small {
+    color: #999;
+}
+
+/* Input del Chat */
+.chat-input {
+    padding: 20px;
+    border-top: 1px solid var(--color-fondo-seccion);
+}
+
+.chat-input form {
+    display: flex;
+    gap: 15px;
+}
+
+.chat-input textarea {
+    flex-grow: 1;
+    resize: none;
+    padding: 10px;
+    border: 1px solid var(--color-borde-tarjeta);
+    border-radius: 4px;
+    font-family: var(--fuente-principal);
+    font-size: 1em;
+}
+
+.chat-input .btn-principal {
+    padding: 12px 20px;
+    font-size: 1em;
+}
+
+/* Responsividad para el Portal */
+@media (max-width: 900px) {
+    .portal-layout {
+        flex-direction: column;
+        padding: 10px;
+    }
+    .portal-sidebar {
+        width: 100%;
+    }
+    .chat-input form {
+        flex-direction: column;
+    }
+    .chat-input textarea {
+        min-height: 80px;
+    }
+}
+/* ==================================== */
+/* 13. Estilos para la página Recursos */
+/* ==================================== */
+
+.seccion-recursos-main {
+    padding-top: 120px; 
+    background-color: var(--color-fondo-seccion);
+    text-align: center;
+}
+
+.seccion-recursos-main h1 {
+    color: var(--color-principal);
+    font-size: 2.8em;
+    margin-bottom: 10px;
+}
+
+.introduccion-recursos {
+    max-width: 800px;
+    margin: 0 auto 60px auto;
+    font-size: 1.1em;
+    color: #666;
+}
+
+.categoria-recursos {
+    text-align: left;
+    margin-bottom: 50px;
+}
+
+.categoria-recursos h2 {
+    font-family: var(--fuente-titulo);
+    font-size: 2em;
+    color: var(--color-texto-oscuro);
+    margin-bottom: 30px;
+    padding-bottom: 10px;
+    border-bottom: 2px solid var(--color-principal);
+}
+
+.categoria-recursos h2 i {
+    color: var(--color-secundario);
+    margin-right: 15px;
+}
+
+.lista-recursos {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 30px;
+}
+
+.tarjeta-recurso {
+    background-color: var(--color-fondo);
+    border-radius: 8px;
+    box-shadow: var(--sombra-suave);
+    padding: 25px;
+    text-align: center;
+    transition: transform 0.3s, box-shadow 0.3s;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+}
+
+.tarjeta-recurso:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.15);
+}
+
+.recurso-icono {
+    font-size: 3.5em;
+    color: var(--color-principal);
+    margin-bottom: 15px;
+}
+
+.tarjeta-recurso h3 {
+    font-family: var(--fuente-principal);
+    font-size: 1.3em;
+    color: var(--color-texto-oscuro);
+    margin-bottom: 10px;
+}
+
+.tarjeta-recurso p {
+    font-size: 0.95em;
+    color: #555;
+    flex-grow: 1; 
+    margin-bottom: 20px;
+}
+
+.download-link {
+    background-color: var(--color-secundario) !important;
+    color: var(--color-texto-claro) !important;
+}
+
+.youtube-link {
+    background-color: #ff0000 !important;
+    color: var(--color-texto-claro) !important;
+}
+
+.recursos-cta {
+    margin-top: 80px;
+}
+/* ==================================== */
+/* 14. Estilos para el Panel de Janeth (Admin) */
+/* ==================================== */
+
+/* --- Sidebar Específico para el Panel --- */
+.lista-clientes {
+    list-style: none;
+    padding: 0;
+    margin-top: 20px;
+}
+
+.cliente-item {
+    padding: 12px;
+    border-radius: 4px;
+    cursor: pointer;
+    margin-bottom: 5px;
+    transition: background-color 0.2s;
+    border-left: 3px solid transparent;
+    display: flex;
+    flex-direction: column;
+    position: relative;
+}
+
+.cliente-item:hover {
+    background-color: var(--color-fondo-seccion);
+}
+
+.cliente-item.activa {
+    background-color: var(--color-acento-fresco);
+    color: var(--color-texto-claro);
+    border-left: 3px solid var(--color-secundario); /* Resalta el activo */
+}
+
+.cliente-item.activa small {
+    color: rgba(255, 255, 255, 0.8);
+}
+
+.nombre-cliente {
+    font-weight: bold;
+    font-size: 1em;
+    margin-bottom: 3px;
+}
+
+.cliente-item small {
+    font-size: 0.85em;
+    color: #888;
+}
+
+/* Indicador de nuevo mensaje */
+.nuevo-indicador {
+    position: absolute;
+    top: 10px;
+    right: 10px;
+    color: #e76f51; /* Color de alerta/novedad */
+    font-size: 0.7em;
+}
+
+/* Filtros */
+.filtro-panel {
+    margin-bottom: 15px;
+}
+
+.filtro-panel label {
+    font-weight: 500;
+    margin-right: 10px;
+}
+
+.filtro-panel select {
+    padding: 8px;
+    border-radius: 4px;
+    border: 1px solid var(--color-borde-tarjeta);
+    background-color: var(--color-fondo);
+}
+
+/* --- Main Content Específico para el Panel --- */
+.herramientas-cliente {
+    display: flex;
+    gap: 10px;
+}
+
+/* Recurso Adjunto (simulación de notificación en el chat) */
+.recurso-adjunto {
+    background-color: #e6f7ff; /* Fondo azul claro */
+    border: 1px solid #91d5ff;
+    border-radius: 4px;
+    padding: 10px 15px;
+    margin: 15px auto;
+    width: 60%;
+    text-align: center;
+    font-size: 0.9em;
+    color: #1890ff;
+}
+
+.recurso-adjunto i {
+    margin-right: 8px;
+}
+
+.recurso-adjunto small {
+    display: block;
+    margin-top: 5px;
+}
+/* ======================================= */
+/* 9. ESTILOS ESPECÍFICOS DEL PORTAL PRIVADO (portal.html) */
+/* ======================================= */
+
+.navbar-portal {
+    background-color: var(--color-secundario-oscuro);
+    color: white;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+}
+
+.portal-header-info {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    font-size: 0.9rem;
+}
+
+.portal-header-info span {
+    color: var(--color-principal-claro);
+    font-weight: 700;
+}
+
+.btn-logout {
+    background-color: var(--color-principal);
+    color: white;
+    border: none;
+    padding: 8px 15px;
+    border-radius: 5px;
+    cursor: pointer;
+    transition: background-color 0.3s;
+}
+
+.btn-logout:hover {
+    background-color: var(--color-principal-oscuro);
+}
+
+/* Estructura del Contenedor Principal */
+.seccion-portal {
+    padding-top: 50px;
+    padding-bottom: 50px;
+    background-color: var(--color-fondo-claro); /* Fondo suave */
+}
+
+.portal-grid {
+    display: grid;
+    grid-template-columns: 2fr 1fr; /* Historial (2/3) y Formulario (1/3) */
+    gap: 30px;
+}
+
+/* Estilos del Historial de Mensajes */
+.historial-mensajes {
+    background-color: white;
+    border-radius: 10px;
+    padding: 30px;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+}
+
+.historial-mensajes h2 {
+    color: var(--color-secundario);
+    margin-top: 0;
+    font-size: 1.8rem;
+}
+
+.nota-historial {
+    font-style: italic;
+    color: #666;
+    border-bottom: 1px solid #eee;
+    padding-bottom: 15px;
+    margin-bottom: 20px;
+}
+
+.contenedor-mensajes {
+    height: 550px; /* Altura fija para hacer scroll */
+    overflow-y: auto;
+    padding-right: 15px; /* Espacio para la barra de scroll */
+    margin-bottom: 20px;
+}
+
+/* Estilos de Mensaje Individual */
+.mensaje {
+    padding: 15px;
+    margin-bottom: 15px;
+    border-radius: 10px;
+    max-width: 90%;
+    position: relative;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+    line-height: 1.6;
+}
+
+.mensaje-remitente {
+    font-weight: 700;
+    display: block;
+    margin-bottom: 5px;
+    font-size: 0.9rem;
+}
+
+.mensaje-fecha {
+    display: block;
+    font-size: 0.75rem;
+    color: #888;
+    margin-top: 5px;
+}
+
+/* Estilos para Mensaje del Usuario (Gris/Azul claro) */
+.mensaje-usuario {
+    background-color: #e9f0ff; /* Fondo Azul muy claro */
+    border-left: 4px solid var(--color-principal);
+    margin-left: auto; /* Alinea a la derecha */
+}
+
+.mensaje-usuario .mensaje-remitente {
+    color: var(--color-principal-oscuro);
+    text-align: right;
+}
+
+/* Estilos para Mensaje de la Psicóloga (Blanco/Rosa suave) */
+.mensaje-psicologa {
+    background-color: #fff5f5; /* Fondo Rosa muy claro */
+    border-right: 4px solid var(--color-secundario);
+    margin-right: auto; /* Alinea a la izquierda */
+}
+
+.mensaje-psicologa .mensaje-remitente {
+    color: var(--color-secundario-oscuro);
+}
+
+/* Adjuntos */
+.adjunto {
+    margin-top: 10px;
+    padding-top: 5px;
+    border-top: 1px dashed #ccc;
+}
+.adjunto a {
+    color: var(--color-secundario);
+    font-weight: 700;
+    text-decoration: none;
+}
+.adjunto a:hover {
+    text-decoration: underline;
+}
+
+/* Estilo del Mensaje de Usuario Vacío */
+.mensaje-vacio {
+    text-align: center;
+    font-style: italic;
+    background-color: #f7f7f7;
+    color: #aaa;
+    border-left: none;
+    border-right: none;
+    margin-left: 5%;
+    max-width: 90%;
+    border: 1px dashed #ccc;
+}
+
+/* Columna Derecha: Formulario */
+.nuevo-mensaje {
+    background-color: var(--color-principal);
+    color: white;
+    border-radius: 10px;
+    padding: 30px;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+    height: fit-content;
+}
+
+.nuevo-mensaje h2 {
+    color: white;
+    font-size: 1.5rem;
+    margin-bottom: 20px;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.3);
+    padding-bottom: 10px;
+}
+
+.form-mensaje label {
+    display: block;
+    margin-top: 15px;
+    margin-bottom: 5px;
+    font-weight: 700;
+}
+
+.form-mensaje input[type="text"],
+.form-mensaje textarea {
+    width: 100%;
+    padding: 10px;
+    border: none;
+    border-radius: 5px;
+    box-sizing: border-box;
+    font-family: inherit;
+}
+
+.form-mensaje textarea {
+    resize: vertical;
+    min-height: 150px;
+}
+
+#enviarMensajeBtn {
+    background-color: var(--color-secundario);
+    color: white;
+    border: none;
+    width: 100%;
+    padding: 12px;
+    font-size: 1.1rem;
+    margin-top: 20px;
+}
+
+#enviarMensajeBtn:hover {
+    background-color: var(--color-secundario-oscuro);
+}
+
+.nota-respuesta {
+    font-size: 0.8rem;
+    text-align: center;
+    margin-top: 10px;
+    font-style: italic;
+    color: rgba(255, 255, 255, 0.8);
+}
+
+/* Advertencias */
+.portal-advertencia, .alerta-emergencia {
+    padding: 15px;
+    border-radius: 8px;
+    font-size: 0.9rem;
+    margin-top: 20px;
+    line-height: 1.4;
+}
+
+.portal-advertencia {
+    background-color: #e9f0ff;
+    color: var(--color-principal-oscuro);
+    border: 1px solid var(--color-principal);
+}
+
+.alerta-emergencia {
+    background-color: #ffe0e0;
+    color: #c93d3d; /* Rojo para alerta */
+    border: 1px solid #c93d3d;
+}
+
+.portal-advertencia p, .alerta-emergencia p {
+    margin: 0;
+}
+
+.portal-advertencia .fas, .alerta-emergencia .fas {
+    margin-right: 10px;
+}
+
+/* Estilos de Responsividad */
+@media (max-width: 900px) {
+    .portal-grid {
+        grid-template-columns: 1fr; /* Una sola columna en móviles */
+    }
+    
+    .contenedor-mensajes {
+        height: 400px; /* Menos altura en móviles */
+    }
+
+    .historial-mensajes {
+        padding: 20px;
+    }
+    
+    .nuevo-mensaje {
+        padding: 20px;
+    }
+}
+/* ======================================= */
+/* 10. ESTILOS DE ARTÍCULOS DE BLOG (articulo-ejemplo.html) */
+/* ======================================= */
+
+.seccion-articulo {
+    padding-top: 50px;
+    padding-bottom: 50px;
+    background-color: var(--color-fondo-claro);
+}
+
+.contenedor-articulo {
+    max-width: 800px; /* Ancho ideal para la lectura */
+    background-color: white;
+    padding: 40px;
+    border-radius: 10px;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.05);
+}
+
+.meta-articulo {
+    display: flex;
+    gap: 20px;
+    margin-bottom: 15px;
+    font-size: 0.9rem;
+    color: #888;
+    align-items: center;
+}
+
+.meta-articulo .fas {
+    margin-right: 5px;
+}
+
+.articulo-etiqueta {
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+.contenedor-articulo h1 {
+    font-size: 2.5rem;
+    color: var(--color-secundario);
+    margin-top: 0;
+    margin-bottom: 25px;
+}
+
+.articulo-portada {
+    width: 100%;
+    height: auto;
+    max-height: 400px;
+    object-fit: cover;
+    border-radius: 8px;
+    margin-bottom: 30px;
+}
+
+.articulo-introduccion {
+    font-size: 1.2rem;
+    color: var(--color-secundario-oscuro);
+    line-height: 1.6;
+    margin-bottom: 30px;
+    padding-bottom: 20px;
+    border-bottom: 1px solid #eee;
+}
+
+.contenido-articulo h2 {
+    color: var(--color-principal);
+    font-size: 1.8rem;
+    margin-top: 30px;
+    margin-bottom: 15px;
+}
+
+.contenido-articulo p {
+    line-height: 1.7;
+    margin-bottom: 20px;
+}
+
+.contenido-articulo ul {
+    margin-left: 20px;
+    margin-bottom: 20px;
+    line-height: 1.7;
+}
+
+.cita-autor {
+    border-left: 5px solid var(--color-secundario);
+    background-color: #f7f7f7;
+    padding: 20px;
+    margin: 30px 0;
+    font-style: italic;
+    color: var(--color-secundario-oscuro);
+    font-size: 1.1rem;
+}
+
+.blog-cta-articulo {
+    background-color: var(--color-secundario-claro);
+    text-align: center;
+    padding: 40px 0;
+    margin-top: 40px;
+}
+
+.blog-cta-articulo h3 {
+    color: var(--color-secundario-oscuro);
+}
+
+@media (max-width: 900px) {
+    .contenedor-articulo {
+        padding: 20px;
+    }
+    .contenedor-articulo h1 {
+        font-size: 2rem;
+    }
+}
+/* ======================================= */
+/* 12. ESTILOS DE LA PÁGINA DE RECURSOS (recursos.html) */
+/* ======================================= */
+
+.seccion-recursos-main {
+    background-color: var(--color-fondo-claro);
+    padding: 60px 0;
+}
+
+.seccion-recursos-main h1 {
+    font-size: 2.5rem;
+    color: var(--color-secundario-oscuro);
+    text-align: center;
+    margin-bottom: 10px;
+}
+
+.introduccion-recursos {
+    font-size: 1.15rem;
+    color: #666;
+    text-align: center;
+    max-width: 800px;
+    margin: 0 auto 50px auto;
+}
+
+.categoria-recursos {
+    background-color: white;
+    padding: 30px;
+    border-radius: 10px;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.05);
+    margin-bottom: 40px;
+    border-top: 5px solid var(--color-principal);
+}
+
+.categoria-recursos h2 {
+    color: var(--color-principal);
+    font-size: 1.8rem;
+    margin-top: 0;
+    margin-bottom: 25px;
+    border-bottom: 1px solid #eee;
+    padding-bottom: 10px;
+}
+
+.categoria-recursos h2 .fas, .categoria-recursos h2 .fab {
+    margin-right: 10px;
+    color: var(--color-secundario);
+}
+
+.lista-recursos {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 30px;
+}
+
+.tarjeta-recurso {
+    background-color: #f9f9f9;
+    padding: 20px;
+    border-radius: 8px;
+    box-shadow: 0 1px 5px rgba(0, 0, 0, 0.05);
+    border-left: 5px solid var(--color-secundario-claro);
+    transition: background-color 0.3s;
+}
+
+.tarjeta-recurso:hover {
+    background-color: #f0f0f0;
+}
+
+.recurso-icono {
+    font-size: 2rem;
+    color: var(--color-secundario);
+    margin-bottom: 10px;
+}
+
+.tarjeta-recurso h3 {
+    color: var(--color-principal-oscuro);
+    font-size: 1.3rem;
+    margin-top: 0;
+    margin-bottom: 10px;
+}
+
+.tarjeta-recurso p {
+    font-size: 0.95rem;
+    line-height: 1.5;
+    margin-bottom: 15px;
+}
+
+/* Estilo para el botón dentro de la tarjeta de recurso */
+.download-link, .youtube-link {
+    display: inline-block;
+    padding: 8px 15px;
+    font-size: 0.9rem;
+    background-color: var(--color-secundario);
+    color: white;
+    border-radius: 5px;
+    text-decoration: none;
+    transition: background-color 0.3s;
+}
+
+.download-link:hover, .youtube-link:hover {
+    background-color: var(--color-secundario-oscuro);
+}
+
+.download-link .fas, .youtube-link .fas {
+    margin-right: 5px;
+}
+
+/* Call to Action específica de Recursos */
+.recursos-cta {
+    background-color: var(--color-principal);
+    color: white;
+    text-align: center;
+    padding: 40px;
+    border-radius: 10px;
+    margin-top: 50px;
+}
+
+.recursos-cta h3 {
+    color: white;
+    font-size: 1.8rem;
+}
+
+.recursos-cta p {
+    font-size: 1.1rem;
+    margin-bottom: 20px;
+}
+
+.recursos-cta .btn-principal {
+    background-color: var(--color-secundario);
+}
+
+.recursos-cta .btn-principal:hover {
+    background-color: var(--color-secundario-oscuro);
+}
