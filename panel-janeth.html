@@ -25,87 +25,88 @@
     </header>
 
     <div class="portal-layout">
-        
         <aside class="portal-sidebar">
             <div class="sidebar-seccion">
-                <h3><i class="fas fa-users"></i> Clientes y Conversaciones</h3>
+                <h3><i class="fas fa-users"></i> Pacientes Registrados</h3>
                 
                 <div class="filtro-panel">
                     <label for="filtro">Filtrar:</label>
                     <select id="filtro">
-                        <option value="nuevos">Nuevos mensajes (2)</option>
-                        <option value="seguimiento">En Seguimiento (5)</option>
-                        <option value="cerrados">Cerrados (12)</option>
-                        <option value="todos">Mostrar todos</option>
+                        <option value="todos">Todos los registros</option>
                     </select>
                 </div>
                 
-                <ul class="lista-clientes">
-                    <li class="cliente-item nuevo">
-                        <span class="nombre-cliente">Ana M. (Código: 1001)</span>
-                        <small>Ansiedad laboral</small>
-                        <i class="fas fa-circle nuevo-indicador"></i>
-                    </li>
-                    <li class="cliente-item seguimiento activa">
-                        <span class="nombre-cliente">Carlos R. (Código: 1002)</span>
-                        <small>Duelo y pérdida</small>
-                    </li>
-                    <li class="cliente-item nuevo">
-                        <span class="nombre-cliente">Luisa G. (Código: 1003)</span>
-                        <small>Primer contacto</small>
-                        <i class="fas fa-circle nuevo-indicador"></i>
-                    </li>
-                    <li class="cliente-item seguimiento">
-                        <span class="nombre-cliente">Javier P. (Código: 1004)</span>
-                        <small>Problemas de pareja</small>
-                    </li>
+                <ul class="lista-clientes" id="lista-pacientes-db">
+                    <li class="cliente-item">Cargando pacientes...</li>
                 </ul>
             </div>
-            
         </aside>
 
         <main class="portal-main">
             <div class="chat-header">
-                <h2>Conversación con Carlos R. (Duelo y pérdida)</h2>
+                <h2 id="chat-titulo">Selecciona un paciente para ver detalles</h2>
                 <div class="herramientas-cliente">
-                    <button class="btn-secundario btn-pequeno"><i class="fas fa-tag"></i> Marcar como Cerrada</button>
-                    <button class="btn-principal btn-pequeno"><i class="fas fa-file-export"></i> Adjuntar Recurso</button>
+                    <button class="btn-principal btn-pequeno"><i class="fas fa-file-export"></i> Ver Notas IA</button>
                 </div>
             </div>
 
-            <div class="chat-area">
-                <div class="mensaje cliente">
-                    <p>Hola Janeth, he estado sintiendo mucha tristeza después de la ruptura. A veces me cuesta ver el futuro...</p>
-                    <small>Carlos | Enviado el 10 Dic, 14:30</small>
-                </div>
-                
+            <div class="chat-area" id="detalle-paciente">
                 <div class="mensaje psicologa">
-                    <p>Estimado Carlos, lamento mucho que estés pasando por este proceso. Es un momento difícil. Recuerda que el duelo es un proceso natural. ¿Podríamos empezar por identificar qué actividad te trae un mínimo de calma?</p>
-                    <small>Yo | Respuesta el 10 Dic, 18:45</small>
+                    <p>Bienvenida Janeth. Selecciona un paciente de la lista izquierda para visualizar su información y el razonamiento de la IA.</p>
                 </div>
-
-                <div class="recurso-adjunto">
-                    <i class="fas fa-paperclip"></i>
-                    <p>Adjuntaste el recurso: **"Guía Rápida para el Manejo del Duelo"**</p>
-                    <small>10 Dic, 18:46</small>
-                </div>
-
-                <div class="mensaje cliente">
-                    <p>Creo que caminar en las tardes me ayuda un poco, pero luego la tristeza regresa fuerte.</p>
-                    <small>Carlos | Enviado hace 10 minutos</small>
-                </div>
-                
-            </div>
-
-            <div class="chat-input">
-                <form>
-                    <textarea placeholder="Escribe tu respuesta profesional a Carlos..." rows="4"></textarea>
-                    <button type="submit" class="btn-principal">
-                        <i class="fas fa-reply"></i> Enviar Respuesta
-                    </button>
-                </form>
             </div>
         </main>
     </div>
+
+    <script>
+        async function cargarPacientesDesdeDB() {
+            try {
+                const response = await fetch('http://127.0.0.1:8000/pacientes/');
+                const pacientes = await response.json();
+                
+                const listaUl = document.getElementById('lista-pacientes-db');
+                
+                // Limpiamos la lista estática y ponemos los reales
+                listaUl.innerHTML = pacientes.map(p => `
+                    <li class="cliente-item" onclick="verDetalle(${p.id})">
+                        <span class="nombre-cliente">${p.nombre}</span>
+                        <small>${p.email}</small>
+                        <br>
+                        <span class="ia-badge-small" style="font-size: 0.7em; color: #1976d2;">
+                            <i class="fas fa-robot"></i> ${p.accesibilidad}
+                        </span>
+                    </li>
+                `).join('');
+                
+                // Guardamos los datos globalmente para usarlos al hacer clic
+                window.pacientesData = pacientes;
+
+            } catch (error) {
+                console.error("Error cargando pacientes:", error);
+                document.getElementById('lista-pacientes-db').innerHTML = "<li>Error al conectar con el servidor</li>";
+            }
+        }
+
+        function verDetalle(id) {
+            const paciente = window.pacientesData.find(p => p.id === id);
+            if (paciente) {
+                document.getElementById('chat-titulo').innerText = `Detalles de: ${paciente.nombre}`;
+                document.getElementById('detalle-paciente').innerHTML = `
+                    <div class="mensaje cliente">
+                        <p><strong>Email:</strong> ${paciente.email}</p>
+                        <p><strong>Preferencia:</strong> ${paciente.accesibilidad}</p>
+                    </div>
+                    <div class="mensaje psicologa">
+                        <p><strong>Razonamiento de la IA:</strong></p>
+                        <p>${paciente.notas_ia || 'No se han generado notas para este perfil.'}</p>
+                        <small>Generado automáticamente por el Agente de Janeth</small>
+                    </div>
+                `;
+            }
+        }
+
+        // Ejecutar al cargar la página
+        cargarPacientesDesdeDB();
+    </script>
 </body>
 </html>
